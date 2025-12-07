@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steel Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🎮 Steel Store</h1>
+</header>
+
+<section class="search-bar">
+    <input type="text" id="searchInput" placeholder="ابحث عن لعبة...">
+</section>
+
+<section class="categories">
+    <button class="tab active" data-category="all">All Games</button>
+    <button class="tab" data-category="adventure">Adventure</button>
+    <button class="tab" data-category="action">Action</button>
+    <button class="tab" data-category="sports">Sports</button>
+    <button class="tab" data-category="openworld">Open World</button>
+</section>
+
+<section class="products">
+
+    <div class="card" data-category="action">
+        <img src="images/gta v.jpg" alt="GTA V">
+        <h3>GTA V</h3>
+        <p>أفضل لعبة عالم مفتوح بمستوى جرافيكس عالي.</p>
+        <span class="price">$29.99</span>
+        <button>Buy Now</button>
+    </div>
+
+    <div class="card" data-category="adventure">
+        <img src="images/minecraft.jpg" alt="Minecraft">
+        <h3>Minecraft</h3>
+        <p>اللعبة الأشهر في البناء والإبداع.</p>
+        <span class="price">$19.99</span>
+        <button>Buy Now</button>
+    </div>
+
+    <div class="card" data-category="sports">
+        <img src="images/ea fc 26.jpg" alt="FC 26">
+        <h3>FC 26</h3>
+        <p>عيش تجربة كرة القدم مع أحدث اللاعبين.</p>
+        <span class="price">$69.99</span>
+        <button>Buy Now</button>
+    </div>
+
+    <div class="card" data-category="openworld">
+        <img src="images/ac valhalla.jpg" alt="Assassin's Creed Valhalla">
+        <h3>Assassin's Creed Valhalla</h3>
+        <p>عش تجربة الفايكنج في عالم مفتوح مليء بالمغامرات.</p>
+        <span class="price">$59.99</span>
+        <button>Buy Now</button>
+    </div>
+
+</section>
+
+<script>
+const tabs = document.querySelectorAll('.tab');
+const cards = document.querySelectorAll('.card');
+const searchInput = document.getElementById('searchInput');
+
+tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        const category = tab.dataset.category;
+
+        cards.forEach(card => {
+            if(category === 'all' || card.dataset.category === category) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        searchInput.dispatchEvent(new Event('input'));
+    });
+});
+
+searchInput.addEventListener('input', () => {
+    const input = searchInput.value.toLowerCase();
+    const activeCategory = document.querySelector('.tab.active').dataset.category;
+
+    cards.forEach(card => {
+        const title = card.querySelector('h3').textContent.toLowerCase();
+        const matchCategory = (activeCategory === 'all' || card.dataset.category === activeCategory);
+        const matchSearch = title.includes(input);
+
+        if(matchCategory && matchSearch) {
+            card.style.display = 'block';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+});
+</script>
+
+</body>
+</html>
